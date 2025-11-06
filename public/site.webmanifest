@@ -1,0 +1,16 @@
+{
+  "name": "JKO Visuals - Professional Graphic Design Studio",
+  "short_name": "JKO Visuals",
+  "description": "Transform your ideas into stunning visual masterpieces",
+  "icons": [
+    {
+      "src": "/favicon.ico",
+      "sizes": "any",
+      "type": "image/x-icon"
+    }
+  ],
+  "theme_color": "#3b82f6",
+  "background_color": "#0f172a",
+  "display": "standalone",
+  "start_url": "/"
+}
