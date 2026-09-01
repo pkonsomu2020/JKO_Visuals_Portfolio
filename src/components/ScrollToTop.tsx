@@ -34,9 +34,9 @@ const ScrollToTop = () => {
       {isVisible && (
         <Button
           onClick={scrollToTop}
-          variant="default"
           size="icon"
-          className="w-12 h-12 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 animate-fade-in bg-gradient-primary hover:scale-110 group"
+          className="w-12 h-12 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 animate-fade-in bg-primary text-primary-foreground hover:bg-primary/90 hover:scale-110 group"
+          aria-label="Scroll to top"
         >
           <ArrowUp className="w-5 h-5 text-primary-foreground group-hover:translate-y-[-2px] transition-transform duration-200" />
         </Button>

@@ -12,15 +12,19 @@ import CallToAction from "@/components/CallToAction";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import Stats from "@/components/Stats";
+import ScrollProgress from "@/components/ScrollProgress";
+import StackingCards from "@/components/StackingCards";
 
 const Index = () => {
   return (
     <div className="min-h-screen">
+      <ScrollProgress />
       <Navigation />
       <Hero />
       <Stats />
       <About />
       <Services />
+      <StackingCards />
       <FeaturedWork />
       <DesignProcess />
       <Skills />

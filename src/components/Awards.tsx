@@ -7,27 +7,24 @@ const achievements = [
     title: "Design Excellence Award",
     organization: "Creative Design Association",
     year: "2024",
-    description: "Recognized for outstanding brand identity work",
-    icon: Trophy,
-    color: "text-yellow-500"
+    description: "Recognized for outstanding brand identity and visual strategy execution.",
+    icon: Trophy
   },
   {
     id: 2,
-    title: "Best Print Design",
-    organization: "Print Media Awards",
+    title: "Best Print Media Design",
+    organization: "Print Media Industry Awards",
     year: "2023",
-    description: "Winner for innovative poster campaign series",
-    icon: Award,
-    color: "text-blue-500"
+    description: "Honored for innovative poster campaign design and promotional media.",
+    icon: Award
   },
   {
     id: 3,
     title: "Client Choice Award",
-    organization: "Design Community",
+    organization: "Design Community Forum",
     year: "2023",
-    description: "Highest client satisfaction rating",
-    icon: Users,
-    color: "text-green-500"
+    description: "Highest satisfaction rating awarded for client collaboration and quality.",
+    icon: Users
   }
 ];
 
@@ -40,36 +37,42 @@ const stats = [
 
 const Awards = () => {
   return (
-    <section className="py-24 bg-background">
+    <section className="py-20 md:py-28 bg-muted/20 relative z-10">
       <div className="container mx-auto px-4">
+        {/* Header */}
         <div className="text-center mb-16 animate-fade-in">
-          <h2 className="text-4xl md:text-5xl font-bold mb-4">
-            <span className="bg-gradient-primary bg-clip-text text-transparent">
-              Awards & Recognition
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-xs font-semibold text-primary mb-3">
+            <span>Honors & Achievements</span>
+          </div>
+          <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight mb-4">
+            Awards &{" "}
+            <span className="font-serif italic font-normal text-primary">
+              Recognition
             </span>
           </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Recognized for excellence in design and commitment to delivering exceptional results.
+          <div className="w-12 h-1 bg-primary/80 rounded-full mx-auto mb-4" />
+          <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto font-normal">
+            Honored for excellence in visual design, creative innovation, and unwavering commitment to client success.
           </p>
         </div>
 
-        {/* Stats Grid */}
+        {/* Stats Summary Grid */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-16">
           {stats.map((stat, index) => {
             const IconComponent = stat.icon;
             return (
               <Card
                 key={index}
-                className="p-6 text-center bg-card border-border hover:border-primary/50 transition-all duration-500 hover:shadow-card group animate-zoom-in"
+                className="p-6 text-center bg-card/80 backdrop-blur-md border border-border/80 hover:border-primary/50 transition-all duration-500 hover:shadow-card group animate-zoom-in card-glint"
                 style={{ animationDelay: `${index * 0.1}s` }}
               >
-                <div className="w-12 h-12 mx-auto bg-gradient-primary rounded-full flex items-center justify-center mb-3 group-hover:scale-110 transition-transform duration-300">
+                <div className="w-12 h-12 mx-auto bg-primary rounded-2xl flex items-center justify-center mb-3 group-hover:scale-110 transition-transform duration-300 shadow-md">
                   <IconComponent className="w-6 h-6 text-primary-foreground" />
                 </div>
-                <div className="text-3xl font-bold text-primary mb-1 group-hover:scale-105 transition-transform duration-300">
+                <div className="text-3xl font-extrabold text-primary mb-1">
                   {stat.number}
                 </div>
-                <div className="text-sm text-muted-foreground">
+                <div className="text-xs sm:text-sm font-medium text-muted-foreground">
                   {stat.label}
                 </div>
               </Card>
@@ -77,41 +80,38 @@ const Awards = () => {
           })}
         </div>
 
-        {/* Awards Grid */}
+        {/* Award Achievements Grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {achievements.map((achievement, index) => {
             const IconComponent = achievement.icon;
             return (
               <Card
                 key={achievement.id}
-                className="relative p-6 bg-card border-border hover:border-primary/50 transition-all duration-500 hover:shadow-hover group animate-fade-in overflow-hidden"
-                style={{ animationDelay: `${index * 0.2}s` }}
+                className="relative p-6 bg-card/80 backdrop-blur-md border border-border/80 hover:border-primary/50 transition-all duration-500 hover:shadow-card group animate-fade-in card-glint overflow-hidden flex flex-col justify-between"
+                style={{ animationDelay: `${index * 0.15}s` }}
               >
-                <div className="relative z-10">
-                  <div className="flex items-center gap-3 mb-4">
-                    <div className="w-12 h-12 bg-gradient-primary rounded-full flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
-                      <IconComponent className="w-6 h-6 text-primary-foreground" />
+                <div>
+                  <div className="flex items-center justify-between gap-3 mb-6">
+                    <div className="w-12 h-12 bg-primary rounded-2xl flex items-center justify-center text-primary-foreground group-hover:scale-110 transition-transform duration-300 shadow-md">
+                      <IconComponent className="w-6 h-6" />
                     </div>
-                    <div className="text-sm font-semibold text-primary bg-primary/10 px-2 py-1 rounded-full">
+                    <span className="text-xs font-semibold text-primary bg-primary/10 px-3 py-1 rounded-full border border-primary/20">
                       {achievement.year}
-                    </div>
+                    </span>
                   </div>
                   
-                  <h3 className="text-xl font-bold mb-2 group-hover:text-primary transition-colors">
+                  <h3 className="text-xl font-bold mb-1 text-foreground group-hover:text-primary transition-colors">
                     {achievement.title}
                   </h3>
                   
-                  <p className="text-sm text-muted-foreground mb-2 font-medium">
+                  <p className="text-xs font-semibold text-primary/90 mb-3 uppercase tracking-wider">
                     {achievement.organization}
                   </p>
                   
-                  <p className="text-sm text-muted-foreground">
+                  <p className="text-sm text-muted-foreground leading-relaxed font-normal">
                     {achievement.description}
                   </p>
                 </div>
-                
-                {/* Background decoration */}
-                <div className="absolute -bottom-4 -right-4 w-20 h-20 bg-gradient-primary opacity-5 rounded-full group-hover:opacity-10 transition-opacity duration-500" />
               </Card>
             );
           })}

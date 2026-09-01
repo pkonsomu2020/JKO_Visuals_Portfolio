@@ -13,6 +13,10 @@ export default {
       },
     },
     extend: {
+      fontFamily: {
+        sans: ["'Plus Jakarta Sans'", "sans-serif"],
+        serif: ["'Instrument Serif'", "serif"],
+      },
       colors: {
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
@@ -101,7 +105,15 @@ export default {
         },
         "float": {
           "0%, 100%": { transform: "translateY(0px)" },
-          "50%": { transform: "translateY(-20px)" },
+          "50%": { transform: "translateY(-16px)" },
+        },
+        "marquee-left": {
+          "0%": { transform: "translateX(0%)" },
+          "100%": { transform: "translateX(-50%)" },
+        },
+        "marquee-right": {
+          "0%": { transform: "translateX(-50%)" },
+          "100%": { transform: "translateX(0%)" },
         },
       },
       animation: {
@@ -112,6 +124,8 @@ export default {
         "zoom-in": "zoom-in 0.5s ease-out",
         "glow": "glow 3s ease-in-out infinite",
         "float": "float 6s ease-in-out infinite",
+        "marquee-left": "marquee-left 25s linear infinite",
+        "marquee-right": "marquee-right 25s linear infinite",
       },
     },
   },
